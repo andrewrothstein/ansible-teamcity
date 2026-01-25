@@ -24,3 +24,9 @@ teamcity_checksum:
   '2023.11.1': sha256:d529ffbbb7f33e669e87f3c525d807a2e0ce8385c679060e20a3cce03d8c2a9f
   # https://download.jetbrains.com/teamcity/TeamCity-2024.12.tar.gz.sha256
   '2024.12': sha256:49b67b7f8ef04b7381816bb5929202f46575f1c74b16e4c5726a156893e20021
+  # https://download.jetbrains.com/teamcity/TeamCity-2025.03.tar.gz.sha256
+  '2025.03': sha256:d2740fadd556b85f5d5ed3caf0c5a39c7f830a005d45841314c73dc57120c6f7
+  # https://download.jetbrains.com/teamcity/TeamCity-2025.07.tar.gz.sha256
+  '2025.07': sha256:e0d5a067d97c40a7c5e632e20b8cf623cfd577700d6fccdd81c6e8c73532ec1e
+  # https://download.jetbrains.com/teamcity/TeamCity-2025.11.tar.gz.sha256
+  '2025.11': sha256:70d6763a8247c6f54b2549c71d9fcf217edc1e4c8eb768537c666ecc7fedff90
