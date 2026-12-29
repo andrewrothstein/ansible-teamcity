@@ -1,14 +1,21 @@
 #!/usr/bin/env sh
-DIR=~/Downloads
+set -e
 MIRROR=https://download.jetbrains.com/teamcity
 
 dl_ver() {
-    local ver=$1
-    local file=TeamCity-${ver}.tar.gz.sha256
-    local url=$MIRROR/$file
-
-    printf "  # %s\n" $url
-    printf "  '%s': sha256:%s\n" $ver `curl -sSL $url | awk '{print $1}'`
+    ver=$1
+    file=TeamCity-${ver}.tar.gz
+    url=$MIRROR/$file.sha256
+    line=$(curl -fsSL --proto '=https' --tlsv1.2 "$url")
+    sum=$(printf '%s\n' "$line" | awk -v f="$file" '$2 == f || $2 == "*" f {print $1}')
+    if ! printf '%s\n' "$sum" | grep -Eq '^[0-9a-f]{64}$'; then
+        echo "ERROR: no valid sha256 for $file at $url" >&2
+        exit 1
+    fi
+    printf "  # %s\n" "$url"
+    printf "  '%s': sha256:%s\n" "$ver" "$sum"
 }
 
-dl_ver ${1:-2025.11}
+for v in "${@:-2026.3.1}"; do
+    dl_ver "$v"
+done

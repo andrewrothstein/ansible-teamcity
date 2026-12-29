@@ -24,6 +24,7 @@
       ansible.builtin.get_url:
         url: '{{ teamcity_tgz_url }}'
         dest: '{{ teamcity_tmp_tgz }}'
+        checksum: '{{ teamcity_checksum }}'
         mode: '644'
 
     - name: Mkdir {{ teamcity_install_versioned_dir }}
